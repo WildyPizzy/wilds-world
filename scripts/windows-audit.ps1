@@ -1,7 +1,10 @@
 [CmdletBinding()]
 param(
     [string] $BlenderPath,
-    [switch] $Render
+    [switch] $Render,
+    [ValidateRange(1, 16384)] [int] $Width = 480,
+    [ValidateRange(1, 16384)] [int] $Height = 270,
+    [ValidateRange(1, 4096)] [int] $Samples = 8
 )
 
 $ErrorActionPreference = 'Stop'
@@ -50,7 +53,7 @@ $output = Join-Path $root ('renders\windows-' + (Get-Date -Format 'yyyyMMdd-HHmm
 New-Item -ItemType Directory -Path $output | Out-Null
 $stdout = Join-Path $output 'blender.log'
 $stderr = Join-Path $output 'blender-error.log'
-$arguments = "-b --python-exit-code 1 --python `"$source`" -- --output `"$output`" --engine eevee --samples 8 --width 480 --height 270"
+$arguments = "-b --python-exit-code 1 --python `"$source`" -- --output `"$output`" --engine eevee --samples $Samples --width $Width --height $Height"
 $timer = [Diagnostics.Stopwatch]::StartNew()
 $renderProcess = Start-Process -FilePath $BlenderPath -ArgumentList $arguments -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr -WindowStyle Hidden
 # Retain the process handle so Windows PowerShell can retrieve its exit code after exit.
@@ -80,6 +83,10 @@ $timer.Stop()
 $frames = @(Get-ChildItem -Path $output -Filter 'frame-*.png')
 $result = [pscustomobject]@{
     Engine = 'Blender EEVEE'
+    Width = $Width
+    Height = $Height
+    Samples = $Samples
+    FPS = 24
     WallSeconds = [math]::Round($timer.Elapsed.TotalSeconds, 2)
     ProcessPeakRAMMiB = $peakRAMMiB
     SampledBoardPeakVRAMMiB = $peakVRAMMiB

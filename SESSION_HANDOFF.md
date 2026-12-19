@@ -17,6 +17,9 @@ her ikisi de 72 kare üretti. PowerShell süreç tanıtıcısı düzeltmesi sonr
 çıkış kodu 0 doğrulandı. NVIDIA ölçümü kartın toplam örneklenen kullanımını,
 süreç RAM tepesiyse yalnız Blender'ı gösterir. Ayrıntılar PROJECT_STATE.md'de.
 
+Yerel 1080p testi için `-Width 1920 -Height 1080` seçenekleri mevcut;
+`-Samples` varsayılan olarak 8. 1080p testi 57,24 sn'de 72 kare ile tamamlandı.
+
 ## Üretim
 
 1. Harici klip erişildiğinde birincil 3ddamien.off ve ikincil akubi.exe

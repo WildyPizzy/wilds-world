@@ -30,5 +30,15 @@ başarılı oldu. İlk ve tekrar süreleri farklı ısınma/önbellek koşullar�
 VRAM kart toplamının 500 ms aralıkla örneklenen tepesidir. RAM, Blender sürecinin
 tepe çalışma kümesidir. Ham kayıtlar `renders/windows-*/benchmark.json` altında.
 
+### 1080p deneyi
+
+`-Render -Width 1920 -Height 1080` ile aynı sahne ve 8 EEVEE örneği kullanıldı.
+Sürücü 621.47, ölçülen fiziksel diskler 256 GB NVMe SSD ve 1 TB SATA HDD.
+`windows-20261219-135526507` kaydında 57,24 sn, 675 MiB Blender RAM tepe,
+1497 MiB kart VRAM tepe, 72/72 kare ve çıkış kodu 0. PNG dizisi 243.254.140
+bayt (232 MiB). 1080p çözünürlüğün bu sahneyle uygulanabilirliği doğrulandı.
+Örnek sayısı düşük olduğundan zeminde ve ceket dokusunda gürültü görünür;
+yayın kalitesi için örnek sayısı ve gölge ayarları ayrıca değerlendirilecek.
+
 Three.js ve Godot video karşılaştırması, 2D karşılaştırma, lisanslı ağır model
-pilotu, pazar örneklemi ve 1080p prodüksiyon testi açık.
+pilotu ve pazar örneklemi açık.
