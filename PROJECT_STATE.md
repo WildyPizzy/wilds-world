@@ -128,5 +128,66 @@ dekode edildi. Ortak sentez sesin MP4 tepe düzeyi −14,4 dBFS. Son görüntül
 Canvas 2D tarayıcının yerleşik çizim API'sidir; Node.js ve mevcut Chrome kullanıldı.
 2D geometri/illüstrasyon, animasyon ve ses özgün koddan, harici varlık yok.
 
-2D ve 3D için daha uzun özgün pilot, rig/temas kalitesi, lisanslı ağır model
-pilotu ve pazar örneklemi açık.
+### 8 saniyelik 1080p 2D ve 3D pilot
+
+Aynı özgün Sinyal öyküsü 8 sn, 192 kare, 24 fps ve 1920×1080 çözünürlüğe
+genişletildi. 0–1,5 sn tereddüt, 1,5–3 sn uzanma, 3. sn temas/sinyal,
+3–5 sn geri çekilme/şaşırma ve 5–8 sn rahatlama. Ortak deterministik ses
+tasarımı 3. sn düğme sesi ve iki tonlu sinyale göre genişletildi. Eski 3 sn
+WAV'ın SHA-256 değeri değiştirilmemiş sürümle birebir aynı.
+
+| Pilot | Süre | RAM tepe | Kart VRAM tepe | Kare |
+| --- | ---: | ---: | ---: | ---: |
+| Blender EEVEE 64 örnek | 165,63 sn | 560 MiB | 1437 MiB | 192 |
+| Canvas 2D, iki 96 kare oturumu | 42,60 sn | 935 MiB | 704 MiB | 192 |
+
+Blender analitik iki bağlantılı IK ile sabit kol/bacak uzunlukları, parmak
+hedefleme, düğmenin fiziksel hareketi, nefes/ağırlık aktarımı, göz kırpma,
+kaş, bakış ve gülüş ekledi. Temas hedefiyle ölçülen en büyük parmak ucu
+uzaklığı 0,0124 m. Kamera yaklaşımı karakterin yüz ve elini okunur kılıyor;
+low-poly eklem biçimleri hâlâ mekanik görünebiliyor. 2D pilot analitik dirsek,
+parmak teması, ağırlık aktarımı, kaş/göz/ağız ifadeleri ve 1080p çizim ekledi.
+İlk iki tek oturumlu renderın 148 kare civarında PNG aktarımı kesildi;
+iki bağımsız 96 karelik oturum ile tam 192/192 kare başarıyla doğrulandı.
+Çift oturumun kare döngüsü toplamı 22,942 sn. RAM tarayıcı süreç ağacı,
+VRAM toplam kart örneklemesidir.
+
+1, 73, 93 ve 150. karelerde temas, şaşırma, geri çekilme ve rahatlama görüldü.
+3D'nin hacim ve dokusu güçlü; 2D'nin kontrollü çizgisi ve yağmurlu atmosferi
+akıcı okunuyor. İfadeler her ikisinde daha belirgin, ancak daha çeşitli yüz
+ifadeleri ve uzun diyalog/oyunculuk henüz denenmedi. Her iki MP4 tamamen
+dekode edildi: 8,00 sn, 1920×1080, 192 kare, 24 fps, H.264 ve AAC 48 kHz stereo.
+WAV SHA-256 değerleri eşleşti, MP4 ses tepe düzeyi −14,6 dBFS.
+
+Çıktılar `renders/pilot-3d/sinyal-pilot.mp4`, `renders/pilot-2d/sinyal-pilot.mp4`
+ve `renders/pilot-2d-3d-comparison.png`. Benchmark ve kaynak komutları
+[pilot dizininde](experiments/03-sinyal-pilot/README.md).
+
+### Yerel yapay zekâ model deneyi
+
+Özgün 2D Sinyal'in 480×270, 72 karelik PNG dizisi kullanıldı. RTX 3070
+Vulkan üzerinde Real-ESRGAN AnimeVideo-v3 ve RIFE v4.6 çalıştı.
+
+| Model | Çıktı | Süre | RAM tepe | Kart VRAM tepe |
+| --- | --- | ---: | ---: | ---: |
+| Real-ESRGAN AnimeVideo-v3 x4 | 72 kare, 1920×1080 | 17,59 sn | 406 MiB | 710 MiB |
+| RIFE v4.6, RGB24 | 144 kare, 480×270, 48 fps | 2,84 sn | 399 MiB | 623 MiB |
+| Stable Diffusion 1.5 Q4_0 | 0 kare, başlatma engeli | 0,13 sn | ölçülmedi | ölçülmedi |
+
+Real-ESRGAN konturları bicubic büyütmeye göre keskinleştirirken özgün greni ve
+ince yağmur detayını azalttı. RIFE ilk RGBA çalıştırmasında renkli şeritler
+üretti. FFmpeg RGB24 dönüşümüyle ara kareler doğru üretildi. Ön işleme süresi
+RIFE model ölçümüne dahil değil. 24, 38 ve 47. gerçek kare holdout karşılaştırmasında
+RIFE PSNR/SSIM sonuçları basit ortalamayı her zaman aşmadı; ayrıntılar deney
+README dosyasında. Stable Diffusion 1.5 GGUF ve stable-diffusion.cpp paketlerinin
+resmî SHA-256 değerleri eşleşti; Windows Uygulama Denetimi çalıştırıcıyı engelledi.
+Görüntü üretim çıkarımı gerçekleşmedi. Güvenlik ilkeleri değişmedi.
+
+Model videoları `renders/local-ai/realesrgan-1080p.mp4`,
+`renders/local-ai/rife-48fps.mp4`, görsel karşılaştırma
+`renders/local-ai/upscale-comparison.png`. Her iki model videosu 3 sn, ortak sesle
+H.264/AAC olarak dekode edildi. Lisans/kurulum envanteri ve yeniden üretim
+[`experiments/04-local-ai/README.md`](experiments/04-local-ai/README.md).
+
+Güvenilir bir yerel üretici model çalıştırıcısı, daha uzun pilot ve pazar
+örneklemi sonraki araştırma konuları.

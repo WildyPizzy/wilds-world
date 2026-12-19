@@ -39,14 +39,26 @@ ve kare karşılaştırmaları `renders/comparison/quality-2d-comparison.png`,
 ve `renders/2d-sinyal/sinyal.mp4` altında. 2D tekrar üretimi için
 [`experiments/02-sinyal-2d/README.md`](experiments/02-sinyal-2d/README.md).
 
+8 saniyelik 1080p 2D ve 3D pilotlar tamamlandı. `renders/pilot-3d/` ve
+`renders/pilot-2d/` altında `sinyal-pilot.mp4`, 192 kare ve benchmark kayıtları
+bulunur. Ortak sesin temas zamanı 3. saniyedir. Yeniden üretim
+[`experiments/03-sinyal-pilot/README.md`](experiments/03-sinyal-pilot/README.md).
+
+Yerel Real-ESRGAN x4 ve RIFE v4.6 testleri tamamlandı; 1080p ve 48 fps MP4'ler
+`renders/local-ai/` altında. RIFE'a RGB24 PNG verilmeli. Stable Diffusion
+çalıştırıcısı Windows Uygulama Denetimi tarafından engellendi, model dosyası
+hash doğrulaması geçti. Araçlar `cache/local-ai/`, GGUF `models/local-ai/` altında.
+[`experiments/04-local-ai/README.md`](experiments/04-local-ai/README.md).
+
 ## Üretim
 
 1. Harici klip erişildiğinde birincil 3ddamien.off ve ikincil akubi.exe
    örneklerini zaman kodlarıyla çözümle. Görüntü ve ses incelemesini kaydet.
-2. “Sinyal”a sabit kemik uzunluklu rig ve el için temas hedefi ekle.
-   Ağırlık aktarımı ile parmak/bilek hareketini yakın planda doğrula.
-3. 2D jest/ifade çeşitliliğini ve 3D eklem/temas kalitesini daha uzun özgün
-   pilotla geliştir; sahne akışı, kompozisyon ve ses zamanlamasını karşılaştır.
+2. Sinyal'in 8 saniyelik pilotlarında ifade ve temas doğrulandı. Daha uzun
+   özgün iki planlı hikâyede eklem biçimi, göz bakışı ve ifade çeşitliliğini geliştir.
+3. Üretici model için Windows'ta desteklenen güvenilir bir çalışma yolunu
+   araştır, model ve ağırlık koşullarını doğrula. RIFE/Real-ESRGAN'ı yalnız
+   görsel fayda sağladığı sahnelerde kullan.
 4. ElevenLabs hesabının ticari koşullarını doğrulayıp nihai seslendirme
    gerektiğinde kullan.
 
