@@ -54,11 +54,8 @@ hash doğrulaması geçti. Araçlar `cache/local-ai/`, GGUF `models/local-ai/` a
 
 1. Harici klip erişildiğinde birincil 3ddamien.off ve ikincil akubi.exe
    örneklerini zaman kodlarıyla çözümle. Görüntü ve ses incelemesini kaydet.
-2. Sinyal'in 8 saniyelik pilotlarında ifade ve temas doğrulandı. Daha uzun
-   özgün iki planlı hikâyede eklem biçimi, göz bakışı ve ifade çeşitliliğini geliştir.
-3. Üretici model için Windows'ta desteklenen güvenilir bir çalışma yolunu
-   araştır, model ve ağırlık koşullarını doğrula. RIFE/Real-ESRGAN'ı yalnız
-   görsel fayda sağladığı sahnelerde kullan.
+2. Sinyal'in 20 saniyelik beş planlı pilotlarında ifade, temas ve kurgu doğrulandı. Daha uzun özgün hikâyede eklem biçimi, göz bakışı ve ifade çeşitliliğini geliştir.
+3. Yerel Diffusers/CUDA ile görsel üretim ve AnimateDiff video→video çalıştı. Metinden videoya kalite ve 8 GiB RAM hedefi için daha hafif üretici modelleri değerlendir. RIFE/Real-ESRGAN'ı görsel fayda sağlayan sahnelerde kullan.
 4. ElevenLabs hesabının ticari koşullarını doğrulayıp nihai seslendirme
    gerektiğinde kullan.
 
@@ -74,3 +71,21 @@ dizinlerde. Sinyal teması 9. saniyede. İlk 2D tarayıcı oturumu
 `renders/pilot20-2d/` altında kayıtlı, tam tekrar `pilot20-2d-final`.
 Tekrar üretim için [pilot README](experiments/03-sinyal-pilot/README.md)
 içindeki `-Extended` seçeneğini ve yeni çıktı klasörünü kullan.
+
+## Yerel üretici modeller
+
+`cache/local-ai/python-runtime/python.exe` ile Diffusers/CUDA yerel
+çıkarımı doğrulandı. Python paketleri `cache/local-ai/python/`, ağırlıklar
+`models/local-ai/` altında. Ağırlıklara ait dosya ve SHA-256 listeleri
+deney dizininde. İki SD 1.5 konsept görseli, üç metinden videoya kalite
+başarısızlığı ve kaynakla yönlendirilen başarılı AnimateDiff video→video
+örneği kaydedildi. Son örnek 512×288, 16 kare, 2 sn ve 8 fps.
+`renders/generative-video-guided/motion.mp4` ile
+`source-comparison.png` incelenebilir. Model kaynak kurulum ve ölçümleri
+[05-generative-models](experiments/05-generative-models/README.md).
+
+RTX 3070 video modeli çalıştırdı. Süreç RAM tepesi 8 GiB hedefini
+aştı. Metinden videoya yeni model seçimi ve kaynak kontrollü yöntemlerin
+sinematik kalite/maliyet optimizasyonu sonraki iş. Pilot üretiminde
+Blender/Canvas kontrolü sürüyor. Pazar ve gerçek referans kliplerinin
+çözümlemesi de açık.

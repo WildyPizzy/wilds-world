@@ -1,0 +1,18 @@
+{
+  "id": "guoyww/animatediff-motion-adapter-v1-5-2",
+  "revision": "6167b88ffe39b4441fdf2113e77b99a6f56b7906",
+  "files": [
+    {
+      "file": "config.json",
+      "size": 455,
+      "sha256": "7a82341871beba9826ebb8e608415ae2501686bc2e1ccb7a810e50c4b1e37863",
+      "sourceSha256": null
+    },
+    {
+      "file": "diffusion_pytorch_model.fp16.safetensors",
+      "size": 1815329816,
+      "sha256": "5fd196988206cfac90bab1dc56cc59fdd12035492f74ff0662eb6eed5113c547",
+      "sourceSha256": "5fd196988206cfac90bab1dc56cc59fdd12035492f74ff0662eb6eed5113c547"
+    }
+  ]
+}

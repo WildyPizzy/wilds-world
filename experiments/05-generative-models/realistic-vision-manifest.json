@@ -1,0 +1,12 @@
+{
+    "id":  "SG161222/Realistic_Vision_V5.1_noVAE",
+    "revision":  "1e9f017a7b1eaefb63a1900ea6c5953d2739fd21",
+    "files":  [
+                  {
+                      "file":  "Realistic_Vision_V5.1_fp16-no-ema.safetensors",
+                      "size":  2132625894,
+                      "sha256":  "99a75a901f4fec732056930a89fa34cf360f6f72d75ce5bf333ddf82adf8dd2a",
+                      "sourceSha256":  "99a75a901f4fec732056930a89fa34cf360f6f72d75ce5bf333ddf82adf8dd2a"
+                  }
+              ]
+}

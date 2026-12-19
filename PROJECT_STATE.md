@@ -189,8 +189,7 @@ Model videoları `renders/local-ai/realesrgan-1080p.mp4`,
 H.264/AAC olarak dekode edildi. Lisans/kurulum envanteri ve yeniden üretim
 [`experiments/04-local-ai/README.md`](experiments/04-local-ai/README.md).
 
-Güvenilir bir yerel üretici model çalıştırıcısı, daha uzun pilot ve pazar
-örneklemi sonraki araştırma konuları.
+Yerel üretici model ve daha uzun pilot deneyleri aşağıda güncellendi. Pazar örneklemi açık.
 
 ### 20 saniyelik 1080p çok planlı pilot
 
@@ -232,3 +231,43 @@ Yerel çıktılar `renders/pilot20-3d/sinyal-pilot.mp4`,
 `renders/pilot20-comparison.png`. Ham ölçüm ve dekode günlükleri
 ilgili dizinlerdeki `benchmark.json` ve `verification.log` dosyalarında.
 Yeniden üretim [pilot README](experiments/03-sinyal-pilot/README.md).
+
+### Yerel üretici modeller (Diffusers/CUDA)
+
+Stable-diffusion.cpp çalıştırıcısının Windows engeline karşı bağımsız
+Python 3.11.9, Diffusers 0.33.1 ve PyTorch 2.6.0 CUDA 12.4 yolu çalıştı.
+Blender Python'ındaki ilk ABI DLL hatası, imzası doğrulanmış standart
+taşınabilir Python ile giderildi. RTX 3070'de gerçek yerel çıkarım,
+FP16 safetensors ağırlıkları ve sabit istem/tohumlarla doğrulandı.
+
+| Deney | Çıktı | Süreç süresi | RAM tepe | Kart VRAM tepe |
+| --- | --- | ---: | ---: | ---: |
+| SD 1.5, konsept | 512×512 | 2883,06 sn | 3886 MiB | 3108 MiB |
+| SD 1.5, karakter | 512×512 | 60,38 sn | 4026 MiB | 3137 MiB |
+| AnimateDiff, SD 1.5 12 adım | 384×256, 16 kare | 234,90 sn | 8369 MiB | 4133 MiB |
+| AnimateDiff, SD 1.5 25 adım | 512×512, 16 kare | 173,68 sn | 8369 MiB | 5787 MiB |
+| AnimateDiff, Realistic Vision | 512×512, 16 kare | 164,01 sn | 9001 MiB | 5921 MiB |
+| AnimateDiff, kaynak 3D pilotla video→video | 512×288, 16 kare | 134,26 sn | 8375 MiB | 4881 MiB |
+
+İlk görsel süre ölçümü anormal derecede uzundu (yükleme/hazırlık
+2771,67 sn). Kaynağı kesinleşmedi. İkinci işlemde çıkarım betiğinin
+toplamı 34,04 sn ve gerçek 20 adım döngüsü yaklaşık 5 sn.
+
+İki görselin renk ve atmosferi anlamlı, ikincisinde karakter açıkça
+görünüyor. Model metin istemindeki tüm öğeleri tutarlı biçimde üretmedi.
+Üç metinden videoya deneme 2 sn, 16 kare H.264 çıkardı, ancak görünür
+sahne oluşturamadı. Daha yüksek çözünürlük/adım ve ince ayarlı checkpoint
+kalite sorununu çözmedi. Kaynakla yönlendirilen video→video denemesi
+özgün 3D düğme hareketini ve sinyal ışığını koruyarak farklı yüzey
+görünümü üretti. İnce yağmur ve doku kaybı, el konturlarında değişim var.
+Kaynakla 16 kare PSNR 28,354 dB, SSIM 0,76979. Süreç RAM tepesinin
+8 GiB hedefini aşması nedeniyle üretim optimizasyonu açık.
+
+Görseller `renders/generative-image/concept.png` ve
+`renders/generative-image-character/concept.png`; kaynaklı model videosu
+`renders/generative-video-guided/motion.mp4` ve 4 kare karşılaştırması
+`renders/generative-video-guided/source-comparison.png`. Başarısız
+metinden video örnekleri `renders/generative-video*/motion.mp4` altında.
+Tüm modeller yerel olarak dosya özetleriyle doğrulandı. Lisanslar,
+sabitlenmiş ağırlık revizyonları, kurulum, tekrar üretim ve ölçümler
+[deney dizininde](experiments/05-generative-models/README.md).

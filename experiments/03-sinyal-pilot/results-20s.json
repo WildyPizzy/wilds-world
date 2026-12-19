@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-19",
+  "hardware": "Ryzen 5 5600X / RTX 3070 8192 MiB / 15.91 GiB RAM",
+  "signalAtSeconds": 9,
+  "cutsSeconds": [
+    4,
+    8,
+    11,
+    15
+  ],
+  "encodedAudioPeakDbfs": -14.9,
+  "encodedAudioMeanDbfs": -27.7,
+  "sourceWavContactWindowRmsDbfs": -25.3,
+  "contactSheet": "renders/pilot20-comparison.png",
+  "pilots": [
+    {
+      "engine": "3D",
+      "localVideo": "renders/pilot20-3d/sinyal-pilot.mp4",
+      "videoSha256": "7dbd03f3c7241b99b189e98f1358b1c0e216b71573784fa3619ba7b1285f7831",
+      "videoBytes": 15506872,
+      "audioSha256": "52e4525bc53e6495dd249ce44971b4cadd758305cbe4967c253dd6d810fed663",
+      "verifiedFrames": 480,
+      "verifiedDurationSeconds": 20,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 24,
+      "decodeLog": "renders/pilot20-3d/verification.log",
+      "benchmark": {
+        "Engine": "Blender EEVEE Pilot",
+        "Width": 1920,
+        "Height": 1080,
+        "FPS": 24,
+        "Samples": 64,
+        "WallSeconds": 608.62,
+        "ProcessPeakRAMMiB": 586,
+        "SampledBoardPeakVRAMMiB": 1499,
+        "Frames": 480,
+        "FrameBytes": 1516644065,
+        "ExitCode": 0
+      }
+    },
+    {
+      "engine": "2D",
+      "localVideo": "renders/pilot20-2d-final/sinyal-pilot.mp4",
+      "videoSha256": "77f8bbce692d4c0d453f64ea528e1119275d8fac4533823afbb53b44b1471cd9",
+      "videoBytes": 12653173,
+      "audioSha256": "52e4525bc53e6495dd249ce44971b4cadd758305cbe4967c253dd6d810fed663",
+      "verifiedFrames": 480,
+      "verifiedDurationSeconds": 20,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 24,
+      "decodeLog": "renders/pilot20-2d-final/verification.log",
+      "benchmark": {
+        "Engine": "Canvas 2D pilot",
+        "Width": 1920,
+        "Height": 1080,
+        "FPS": 24,
+        "WallSeconds": 156.93,
+        "FrameLoopSeconds": 87.246,
+        "SampledBrowserTreePeakRAMMiB": 970,
+        "SampledBoardPeakVRAMMiB": 642,
+        "Frames": 480,
+        "FrameBytes": 1680102209,
+        "Batches": [
+          {
+            "engine": "Canvas 2D pilot",
+            "width": 1920,
+            "height": 1080,
+            "fps": 24,
+            "frameLoopSeconds": 16.629400000000373,
+            "WallSeconds": 25.2,
+            "SampledBrowserTreePeakRAMMiB": 940,
+            "SampledBoardPeakVRAMMiB": 642,
+            "RAMSamples": 48,
+            "VRAMSamples": 49,
+            "StartFrame": 1,
+            "EndFrame": 96,
+            "Frames": 96,
+            "FrameBytes": 337480463
+          },
+          {
+            "engine": "Canvas 2D pilot",
+            "width": 1920,
+            "height": 1080,
+            "fps": 24,
+            "frameLoopSeconds": 11.968099999999627,
+            "WallSeconds": 23.53,
+            "SampledBrowserTreePeakRAMMiB": 920,
+            "SampledBoardPeakVRAMMiB": 633,
+            "RAMSamples": 45,
+            "VRAMSamples": 46,
+            "StartFrame": 97,
+            "EndFrame": 192,
+            "Frames": 96,
+            "FrameBytes": 337504672
+          },
+          {
+            "engine": "Canvas 2D pilot",
+            "width": 1920,
+            "height": 1080,
+            "fps": 24,
+            "frameLoopSeconds": 20.94410000000149,
+            "WallSeconds": 32.49,
+            "SampledBrowserTreePeakRAMMiB": 945,
+            "SampledBoardPeakVRAMMiB": 634,
+            "RAMSamples": 54,
+            "VRAMSamples": 56,
+            "StartFrame": 193,
+            "EndFrame": 288,
+            "Frames": 96,
+            "FrameBytes": 326143008
+          },
+          {
+            "engine": "Canvas 2D pilot",
+            "width": 1920,
+            "height": 1080,
+            "fps": 24,
+            "frameLoopSeconds": 16.86040000000037,
+            "WallSeconds": 30.84,
+            "SampledBrowserTreePeakRAMMiB": 970,
+            "SampledBoardPeakVRAMMiB": 633,
+            "RAMSamples": 56,
+            "VRAMSamples": 58,
+            "StartFrame": 289,
+            "EndFrame": 384,
+            "Frames": 96,
+            "FrameBytes": 339706682
+          },
+          {
+            "engine": "Canvas 2D pilot",
+            "width": 1920,
+            "height": 1080,
+            "fps": 24,
+            "frameLoopSeconds": 20.844400000000373,
+            "WallSeconds": 35.43,
+            "SampledBrowserTreePeakRAMMiB": 932,
+            "SampledBoardPeakVRAMMiB": 625,
+            "RAMSamples": 66,
+            "VRAMSamples": 67,
+            "StartFrame": 385,
+            "EndFrame": 480,
+            "Frames": 96,
+            "FrameBytes": 339267384
+          }
+        ],
+        "ExitCode": 0
+      }
+    }
+  ]
+}

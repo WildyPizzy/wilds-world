@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-19",
+  "hardware": "Windows / Ryzen 5 5600X / RTX 3070 8192 MiB / 15.91 GiB physical RAM",
+  "initialFailedRuntime": {
+    "process": {
+      "WallSeconds": 1.36,
+      "ProcessPeakRAMMiB": 16,
+      "SampledBoardPeakVRAMMiB": 461,
+      "ExitCode": 1
+    },
+    "error": "Blender Python psutil native extension DLL load failure"
+  },
+  "runs": [
+    {
+      "status": "image_generated",
+      "localOutput": "renders/generative-image/concept.png",
+      "bytes": 451006,
+      "sha256": "ed6b714ba2ea10002fcff4e74f4bb247fc28e7b16406c1771fa23bddae4cd1a5",
+      "inference": {
+        "kind": "image",
+        "model": "stable-diffusion-v1-5",
+        "adapter": null,
+        "torch": "2.6.0+cu124",
+        "cuda": "12.4",
+        "device": "NVIDIA GeForce RTX 3070",
+        "seed": 131,
+        "prompt": "cinematic hand painted graphic novel background, lone traveler in a muted rust raincoat at a deserted futuristic tram shelter at night, a small jade green radio beacon, wet dark pavement, fine rain, amber roof light and cold blue twilight, quiet suspense, original indie animation concept art, carefully composed",
+        "negativePrompt": "text, watermark, logo, distorted face, extra fingers, low quality, oversaturated",
+        "width": 512,
+        "height": 512,
+        "frames": 1,
+        "steps": 20,
+        "loadSeconds": 2771.67,
+        "wallSeconds": 2868.96,
+        "torchPeakAllocatedMiB": 2373,
+        "torchPeakReservedMiB": 2622,
+        "processPeakRAMMiB": 3886
+      },
+      "process": {
+        "WallSeconds": 2883.06,
+        "ProcessPeakRAMMiB": 3886,
+        "SampledBoardPeakVRAMMiB": 3108,
+        "ExitCode": 0
+      }
+    },
+    {
+      "status": "image_generated",
+      "localOutput": "renders/generative-image-character/concept.png",
+      "bytes": 426278,
+      "sha256": "13daa51570973fd7ff0f5f18fea7c653796f11fcbc40ebf04bfe6c51f312e368",
+      "inference": {
+        "kind": "image",
+        "model": "stable-diffusion-v1-5",
+        "adapter": null,
+        "torch": "2.6.0+cu124",
+        "cuda": "12.4",
+        "device": "NVIDIA GeForce RTX 3070",
+        "seed": 132,
+        "prompt": "A single young adult traveler in a rust-orange raincoat standing beside a glowing jade radio beacon at a deserted tram stop at night, medium shot, hand-painted graphic novel illustration, blue rain, warm roof light, cinematic composition",
+        "negativePrompt": "text, watermark, logo, distorted face, extra fingers, low quality, oversaturated",
+        "width": 512,
+        "height": 512,
+        "frames": 1,
+        "steps": 20,
+        "loadSeconds": 25.57,
+        "wallSeconds": 34.04,
+        "torchPeakAllocatedMiB": 2373,
+        "torchPeakReservedMiB": 2622,
+        "processPeakRAMMiB": 4026
+      },
+      "process": {
+        "WallSeconds": 60.38,
+        "ProcessPeakRAMMiB": 4026,
+        "SampledBoardPeakVRAMMiB": 3137,
+        "ExitCode": 0
+      }
+    },
+    {
+      "status": "failed_visual_quality",
+      "localOutput": "renders/generative-video/motion.mp4",
+      "bytes": 199234,
+      "sha256": "6a2dde392c1d269498fe10fdd20f0c582d04af4457ec9528f6b85be77cd36320",
+      "inference": {
+        "kind": "video",
+        "model": "stable-diffusion-v1-5",
+        "adapter": "animatediff-motion-adapter-v1-5-2",
+        "torch": "2.6.0+cu124",
+        "cuda": "12.4",
+        "device": "NVIDIA GeForce RTX 3070",
+        "seed": 131,
+        "prompt": "cinematic hand painted graphic novel background, lone traveler in a muted rust raincoat at a deserted futuristic tram shelter at night, a small jade green radio beacon, wet dark pavement, fine rain, amber roof light and cold blue twilight, quiet suspense, original indie animation concept art, carefully composed",
+        "negativePrompt": "text, watermark, logo, distorted face, extra fingers, low quality, oversaturated",
+        "width": 384,
+        "height": 256,
+        "frames": 16,
+        "steps": 12,
+        "loadSeconds": 139.79,
+        "wallSeconds": 181.05,
+        "torchPeakAllocatedMiB": 3325,
+        "torchPeakReservedMiB": 3618,
+        "processPeakRAMMiB": 8369
+      },
+      "process": {
+        "WallSeconds": 234.9,
+        "ProcessPeakRAMMiB": 8369,
+        "SampledBoardPeakVRAMMiB": 4133,
+        "ExitCode": 0
+      }
+    },
+    {
+      "status": "failed_visual_quality",
+      "localOutput": "renders/generative-video-25steps/motion.mp4",
+      "bytes": 463906,
+      "sha256": "7c827b61557f50ba4e93e60fc1893a2e4cbda794479707efa01a15d4c0275784",
+      "inference": {
+        "kind": "video",
+        "model": "stable-diffusion-v1-5",
+        "adapter": "animatediff-motion-adapter-v1-5-2",
+        "torch": "2.6.0+cu124",
+        "cuda": "12.4",
+        "device": "NVIDIA GeForce RTX 3070",
+        "seed": 131,
+        "prompt": "cinematic hand painted graphic novel background, lone traveler in a muted rust raincoat at a deserted futuristic tram shelter at night, a small jade green radio beacon, wet dark pavement, fine rain, amber roof light and cold blue twilight, quiet suspense, original indie animation concept art, carefully composed",
+        "negativePrompt": "text, watermark, logo, distorted face, extra fingers, low quality, oversaturated",
+        "width": 512,
+        "height": 512,
+        "frames": 16,
+        "steps": 25,
+        "guidanceScale": 7.5,
+        "loadSeconds": 108.96,
+        "wallSeconds": 166.8,
+        "torchPeakAllocatedMiB": 4627,
+        "torchPeakReservedMiB": 5272,
+        "processPeakRAMMiB": 8369
+      },
+      "process": {
+        "WallSeconds": 173.68,
+        "ProcessPeakRAMMiB": 8369,
+        "SampledBoardPeakVRAMMiB": 5787,
+        "ExitCode": 0
+      }
+    },
+    {
+      "status": "failed_visual_quality",
+      "localOutput": "renders/generative-video-realistic/motion.mp4",
+      "bytes": 244449,
+      "sha256": "bea6c3198e757393825c59042f25b228d8e6aa332436cb3df9d63e20f8e8580c",
+      "inference": {
+        "kind": "video",
+        "model": "Realistic_Vision_V5.1_fp16-no-ema.safetensors",
+        "adapter": "animatediff-motion-adapter-v1-5-2",
+        "torch": "2.6.0+cu124",
+        "cuda": "12.4",
+        "device": "NVIDIA GeForce RTX 3070",
+        "seed": 131,
+        "prompt": "Cinematic nighttime street photograph, rain falling on a deserted urban tram shelter, a lone traveler wearing a rust orange raincoat, warm amber roof lights, blue twilight reflecting on wet pavement, gentle camera movement",
+        "negativePrompt": "text, watermark, logo, distorted face, extra fingers, low quality, oversaturated",
+        "width": 512,
+        "height": 512,
+        "frames": 16,
+        "steps": 25,
+        "guidanceScale": 7.5,
+        "loadSeconds": 63.83,
+        "wallSeconds": 138.58,
+        "torchPeakAllocatedMiB": 4627,
+        "torchPeakReservedMiB": 5272,
+        "processPeakRAMMiB": 9001
+      },
+      "process": {
+        "WallSeconds": 164.01,
+        "ProcessPeakRAMMiB": 9001,
+        "SampledBoardPeakVRAMMiB": 5921,
+        "ExitCode": 0
+      }
+    },
+    {
+      "status": "source_guided_video_generated",
+      "localOutput": "renders/generative-video-guided/motion.mp4",
+      "bytes": 177674,
+      "sha256": "a6591198d87f5be251c8b59be8af437cdc8e9dec02eaaac0dcefa7cf7ccd8926",
+      "inference": {
+        "kind": "video",
+        "model": "stable-diffusion-v1-5",
+        "adapter": "animatediff-motion-adapter-v1-5-2",
+        "torch": "2.6.0+cu124",
+        "cuda": "12.4",
+        "device": "NVIDIA GeForce RTX 3070",
+        "seed": 131,
+        "prompt": "Cinematic graphic novel close-up of a hand pressing a glowing jade radio beacon, orange raincoat, rain at a dark tram stop, hand-painted film texture",
+        "negativePrompt": "text, watermark, logo, distorted face, extra fingers, low quality, oversaturated",
+        "width": 512,
+        "height": 288,
+        "frames": 16,
+        "steps": 25,
+        "guidanceScale": 5.0,
+        "loadSeconds": 76.05,
+        "wallSeconds": 107.5,
+        "source": "pilot20-3d",
+        "sourceStart": 193,
+        "strength": 0.25,
+        "torchPeakAllocatedMiB": 3903,
+        "torchPeakReservedMiB": 4304,
+        "processPeakRAMMiB": 8375
+      },
+      "process": {
+        "WallSeconds": 134.26,
+        "ProcessPeakRAMMiB": 8375,
+        "SampledBoardPeakVRAMMiB": 4881,
+        "ExitCode": 0
+      },
+      "sourceComparison": {
+        "frames": 16,
+        "psnrDb": 28.353752,
+        "ssim": 0.76979,
+        "localContactSheet": "renders/generative-video-guided/source-comparison.png"
+      }
+    }
+  ]
+}

@@ -47,3 +47,5 @@ $env:Path = "$(Resolve-Path cache/imageio-ffmpeg/imageio_ffmpeg/binaries);$env:P
 Sekiz saniyelik varsayılan sürüm aynı komutların `-Extended` verilmediği biçimiyle üretilebilir.
 
 19 Aralık 2026 testinde 3D ve 2D sırasıyla 608,62 ve 156,93 saniyede tamamlandı. MP4 ve tam kare doğrulama ayrıntıları [proje durumunda](../../PROJECT_STATE.md). Mevcut çıktıyı yeniden üretirken yeni bir çıktı dizini seç.
+
+İki MP4 ve WAV SHA-256 özetleri, sahne kesme zamanları ve ham kaynak ölçümleri `results-20s.json` içinde kayıtlıdır. WAV 9,0 saniyede 100 ms RMS −25,3 dBFS ve 8,8 saniyede −28,2 dBFS olarak ölçüldü.
