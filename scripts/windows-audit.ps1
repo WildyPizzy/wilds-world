@@ -52,7 +52,9 @@ $stdout = Join-Path $output 'blender.log'
 $stderr = Join-Path $output 'blender-error.log'
 $arguments = "-b --python-exit-code 1 --python `"$source`" -- --output `"$output`" --engine eevee --samples 8 --width 480 --height 270"
 $timer = [Diagnostics.Stopwatch]::StartNew()
-$renderProcess = Start-Process -FilePath $BlenderPath -ArgumentList $arguments -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+$renderProcess = Start-Process -FilePath $BlenderPath -ArgumentList $arguments -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr -WindowStyle Hidden
+# Retain the process handle so Windows PowerShell can retrieve its exit code after exit.
+$null = $renderProcess.Handle
 $peakRAMMiB = 0
 $peakVRAMMiB = $null
 while (-not $renderProcess.HasExited) {

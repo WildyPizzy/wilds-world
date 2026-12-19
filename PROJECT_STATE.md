@@ -13,6 +13,22 @@ nişi açık. ElevenLabs nihai seslendirme için birincil sağlayıcı.
 | HyperFrames 0.10.50 | Resmî WARM GRAIN başlangıç örneğinin ilk 2 saniyesi 48 kare olarak 10,5 saniyede çıktı. Hazır örnek eksik görsel medya uyarısı verdi. |
 | Instagram referansları | Hesap metadatası doğrulandı. Kliplerin hareket ve ses çözümlemesi oynatılabilir örnek bekliyor. |
 
-Windows'ta donanım ve RTX render ölçümleri henüz alınmadı. Three.js ve
-Godot video karşılaştırması, 2D karşılaştırma, lisanslı ağır model pilotu,
-pazar örneklemi ve 1080p prodüksiyon testi açık.
+## Windows ölçümleri (19 Aralık 2026)
+
+Windows 11 Pro (26300), Ryzen 5 5600X, RTX 3070 (8192 MiB, sürücü
+617.42), 15,91 GiB fiziksel RAM doğrulandı. C: 240,7 GiB ve D: 168,1 GiB
+boş alan vardı. Yerel Blender 4.3.2 taşınabilir paketi resmi SHA-256 ile doğrulandı.
+
+| Sinyal, EEVEE 480×270, 8 örnek, 24 fps | Süre | Blender RAM tepe | Kart VRAM tepe | Kare | Çıkış |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| İlk çalıştırma (`windows-20261219-131700718`) | 42,47 sn | 656 MiB | 1737 MiB | 72 | null |
+| Tekrar (`windows-20261219-131939861`) | 8,32 sn | 414 MiB | 1769 MiB | 72 | 0 |
+
+Her iki çıktıda 1–72 numaralı PNG'ler mevcut, hata günlüğü boş. İlk denemede
+PowerShell çıkış kodunu okuyamadı; süreç tanıtıcısını tutan düzeltmeyle tekrar
+başarılı oldu. İlk ve tekrar süreleri farklı ısınma/önbellek koşulları içerebilir.
+VRAM kart toplamının 500 ms aralıkla örneklenen tepesidir. RAM, Blender sürecinin
+tepe çalışma kümesidir. Ham kayıtlar `renders/windows-*/benchmark.json` altında.
+
+Three.js ve Godot video karşılaştırması, 2D karşılaştırma, lisanslı ağır model
+pilotu, pazar örneklemi ve 1080p prodüksiyon testi açık.

@@ -11,8 +11,11 @@ boş disk, NVIDIA sürücüsü ve temel uygulama keşfi yapar.
 `& .\scripts\windows-audit.ps1 -Render` sabit test sahnesini render alıp
 `renders\windows-*\benchmark.json` ve Blender loglarını oluşturur.
 Blender bulunamazsa `-BlenderPath 'C:\…\blender.exe'` kullan.
-Windows komutu henüz Cloud'da çalıştırılamadı. NVIDIA ölçümü kartın toplam
-örneklenen kullanımını, süreç RAM tepesiyse yalnız Blender'ı gösterir.
+Windows denetimi ve 480×270 EEVEE testi yerel RTX 3070 üzerinde tamamlandı.
+15,91 GiB fiziksel RAM doğrulandı. İlk render 42,47 sn, tekrar 8,32 sn sürdü;
+her ikisi de 72 kare üretti. PowerShell süreç tanıtıcısı düzeltmesi sonrası
+çıkış kodu 0 doğrulandı. NVIDIA ölçümü kartın toplam örneklenen kullanımını,
+süreç RAM tepesiyse yalnız Blender'ı gösterir. Ayrıntılar PROJECT_STATE.md'de.
 
 ## Üretim
 
