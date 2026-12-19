@@ -16,6 +16,7 @@ parser.add_argument("--height", type=int, default=270)
 parser.add_argument("--samples", type=int, default=8)
 parser.add_argument("--denoise", action="store_true")
 parser.add_argument("--test-frame", type=int)
+parser.add_argument("--build-only", action="store_true", help="Construct the scene for a caller without rendering")
 parser.add_argument("--orientation", choices=("landscape", "portrait"), default="landscape")
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
 output = args.output.resolve()
@@ -314,7 +315,9 @@ else:
     scene.cycles.use_denoising = args.denoise
 scene.frame_set(args.test_frame or 1)
 scene.render.filepath = str(output / "frame-")
-if args.test_frame is not None:
+if args.build_only:
+    pass
+elif args.test_frame is not None:
     scene.render.filepath = str(output / f"test-{args.test_frame:04d}.png")
     bpy.ops.render.render(write_still=True)
 else:
