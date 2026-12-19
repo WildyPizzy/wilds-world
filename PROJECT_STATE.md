@@ -40,5 +40,43 @@ bayt (232 MiB). 1080p çözünürlüğün bu sahneyle uygulanabilirliği doğrul
 Örnek sayısı düşük olduğundan zeminde ve ceket dokusunda gürültü görünür;
 yayın kalitesi için örnek sayısı ve gölge ayarları ayrıca değerlendirilecek.
 
-Three.js ve Godot video karşılaştırması, 2D karşılaştırma, lisanslı ağır model
-pilotu ve pazar örneklemi açık.
+### Godot ve Three.js karşılaştırması
+
+Blender sahnesi GLB olarak dışa aktarıldı; 12 dönüşüm animasyonu, kamera ve
+sinyal parlaklığı, 72 karelik ortak zaman çizelgesiyle taşındı. Kamera lensi ve
+sinyal enerjisi JSON ile ayrıca örneklendi. Alan ışıkları diğer motorlarda
+spotlarla yeniden kuruldu. Blender prosedürel bump dokuları GLB'ye taşınmadı.
+
+| Motor (480×270, 24 fps) | Süre | RAM tepesi | Kart VRAM tepesi | Kare |
+| --- | ---: | ---: | ---: | ---: |
+| Godot 4.7.2 Vulkan Forward+ (4× MSAA), ilk | 7,73 sn | 759 MiB | 636 MiB | 72 |
+| Godot, benchmark betiğiyle tekrar | 3,24 sn | 438 MiB | 600 MiB | 72 |
+| Three.js r179, Chrome ANGLE D3D11 (RTX 3070) | 14,74 sn | 615 MiB | 588 MiB | 72 |
+
+Three.js kare döngüsü 4,437 sn; toplam süre tarayıcı açılışını içeriyor.
+Godot RAM'i motor sürecinin, Three.js RAM'i tarayıcı süreç ağacının örneklenen
+çalışma kümesi tepesidir. VRAM kart toplamıdır. Farklı sürücü, önbellek,
+arka plan süreçleri ve örnekleme aralıkları nedeniyle süreler ve bellek
+değerleri doğrudan eşdeğer değildir. Godot ve Three.js gerçek RTX 3070 kullandı.
+
+1, 38 ve 72. kare karşılaştırması kamera yaklaşımını, uzanmayı ve sinyalin
+etkinleşmesini gösteriyor. Blender'da yüzey dokusu, sıcak/soğuk ışık dengesi
+ve sinyal ekranının ayrıntıları daha iyi korunuyor. Godot daha doygun ve
+soğuk ışıkla sert gölgeler üretiyor. Three.js daha koyu, etkin sinyal ekranı
+fazla parlak. İki alternatifte de malzemeler daha düz. El temasının ve mekanik
+kol hareketinin iyileştirilmesi her motor için ortak ihtiyaç.
+
+Dört MP4'ün tamamı 3,00 sn, 72 kare, H.264, 24 fps, AAC 48 kHz stereo olarak
+başarıyla dekode edildi. Dört WAV dosyasının SHA-256 değeri aynı; MP4 ses
+tepesi −14,4 dBFS, ortalama −27,5 dBFS. Özgün sentez yağmur, anahtar ve sinyal
+sesi kullanıldı. Yerel önizlemeler `renders/comparison/` altında
+`blender-1080p.mp4`, `blender-480x270.mp4`, `godot.mp4`, `three.mp4` ve
+`comparison.png`; ham benchmark dosyaları ilgili çıktı dizinlerinde.
+
+Godot 4.7.2 ve Three.js 0.179.1 MIT, Blender GPL ve FFmpeg 7.1 yerel video
+kodlama aracıdır. Node 22.16.0 ve Chrome tarayıcısı Three.js çalıştırıcısıdır.
+Ücretsiz yerel araçlar kullanıldı. Karakter, geometri, hareket ve ses projenin
+özgün sahne kodundan geldi; üçüncü taraf model ağırlığı veya medya alınmadı.
+
+2D karşılaştırma, lisanslı ağır model pilotu, pazar örneklemi ve 1080p örnekleme
+kalitesi karşılaştırması açık.

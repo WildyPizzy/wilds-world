@@ -20,16 +20,28 @@ süreç RAM tepesiyse yalnız Blender'ı gösterir. Ayrıntılar PROJECT_STATE.m
 Yerel 1080p testi için `-Width 1920 -Height 1080` seçenekleri mevcut;
 `-Samples` varsayılan olarak 8. 1080p testi 57,24 sn'de 72 kare ile tamamlandı.
 
+Windows çalışma klasöründe Git geçmişi `main` dalına bağlandı. Taşınabilir
+Git `cache/mingit/cmd/git.exe`, Blender `blender-4.3.2-windows-x64/blender.exe`,
+Godot `cache/godot/`, Node ve Three.js `cache/three/` altında. FFmpeg 7.1
+`cache/imageio-ffmpeg/imageio_ffmpeg/binaries/ffmpeg.exe` olarak mevcut.
+Yerel araç ve medya çıktıları Git'e eklenmez.
+
+Godot/Three.js 480×270 karşılaştırmaları tamamlandı. Yeniden üretim komutları
+[`godot/README.md`](experiments/01-sinyal/godot/README.md) ve
+[`three/README.md`](experiments/01-sinyal/three/README.md) dosyalarında.
+Ortak GLB ve kamera/sinyal JSON'u `renders/comparison/` altında. Aynı sesle
+oluşturulan dört MP4 ve üç motorun kare karşılaştırması da bu dizinde.
+
 ## Üretim
 
 1. Harici klip erişildiğinde birincil 3ddamien.off ve ikincil akubi.exe
    örneklerini zaman kodlarıyla çözümle. Görüntü ve ses incelemesini kaydet.
 2. “Sinyal”a sabit kemik uzunluklu rig ve el için temas hedefi ekle.
    Ağırlık aktarımı ile parmak/bilek hareketini yakın planda doğrula.
-3. Aynı aksiyonu Godot'ta ışıkları yeniden kurarak render et. Üçüncü
-   uygulamada Three.js ölçütleri ve bir 2D varyantla karşılaştır.
-4. Windows ölçümlerini ve hangi test çözünürlüğünün sürdürülebilir olduğunu
-   kaydet. ElevenLabs hesabının ticari koşullarını doğrulayıp nihai
-   seslendirme gerektiğinde kullan.
+3. Godot ve Three.js ışık/doku farklarını iyileştirerek daha yakın bir
+   görsel karşılaştırma yap. Aynı aksiyonu 2D varyantla da karşılaştır.
+4. 1080p EEVEE örnek sayısını artırarak gürültü ve kaynak maliyeti ilişkisini
+   ölç. ElevenLabs hesabının ticari koşullarını doğrulayıp nihai seslendirme
+   gerektiğinde kullan.
 
 [İlk deney komutları](experiments/01-sinyal/README.md)

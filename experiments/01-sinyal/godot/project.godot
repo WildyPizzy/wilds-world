@@ -1,0 +1,12 @@
+config_version=5
+
+[application]
+config/name="Sinyal — Godot comparison"
+
+[display]
+window/size/viewport_width=480
+window/size/viewport_height=270
+
+[rendering]
+renderer/rendering_method="forward_plus"
+textures/default_filters/use_nearest_mipmap_filter=false
