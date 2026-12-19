@@ -1,0 +1,29 @@
+# Oturum devri
+
+Çalışma dalı main. Git kaynak kodu ve belgeleri taşır. Cloud videoları
+`renders/review/` altında saklanır. Model ve kişisel dosya yüklemeye gerek yok.
+
+## Windows
+
+Depoyu klonla ya da yerel açık klasörde `git pull --ff-only` çalıştır.
+PowerShell'de depo kökünden `& .\scripts\windows-audit.ps1` donanım,
+boş disk, NVIDIA sürücüsü ve temel uygulama keşfi yapar.
+`& .\scripts\windows-audit.ps1 -Render` sabit test sahnesini render alıp
+`renders\windows-*\benchmark.json` ve Blender loglarını oluşturur.
+Blender bulunamazsa `-BlenderPath 'C:\…\blender.exe'` kullan.
+Windows komutu henüz Cloud'da çalıştırılamadı. NVIDIA ölçümü kartın toplam
+örneklenen kullanımını, süreç RAM tepesiyse yalnız Blender'ı gösterir.
+
+## Üretim
+
+1. Harici klip erişildiğinde birincil 3ddamien.off ve ikincil akubi.exe
+   örneklerini zaman kodlarıyla çözümle. Görüntü ve ses incelemesini kaydet.
+2. “Sinyal”a sabit kemik uzunluklu rig ve el için temas hedefi ekle.
+   Ağırlık aktarımı ile parmak/bilek hareketini yakın planda doğrula.
+3. Aynı aksiyonu Godot'ta ışıkları yeniden kurarak render et. Üçüncü
+   uygulamada Three.js ölçütleri ve bir 2D varyantla karşılaştır.
+4. Windows ölçümlerini ve hangi test çözünürlüğünün sürdürülebilir olduğunu
+   kaydet. ElevenLabs hesabının ticari koşullarını doğrulayıp nihai
+   seslendirme gerektiğinde kullan.
+
+[İlk deney komutları](experiments/01-sinyal/README.md)

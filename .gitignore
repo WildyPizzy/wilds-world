@@ -1,0 +1,8 @@
+/renders/
+/cache/
+/models/
+*.blend1
+__pycache__/
+.env
+.env.*
+!.env.example
