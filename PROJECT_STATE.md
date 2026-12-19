@@ -37,8 +37,16 @@ Sürücü 621.47, ölçülen fiziksel diskler 256 GB NVMe SSD ve 1 TB SATA HDD.
 `windows-20261219-135526507` kaydında 57,24 sn, 675 MiB Blender RAM tepe,
 1497 MiB kart VRAM tepe, 72/72 kare ve çıkış kodu 0. PNG dizisi 243.254.140
 bayt (232 MiB). 1080p çözünürlüğün bu sahneyle uygulanabilirliği doğrulandı.
-Örnek sayısı düşük olduğundan zeminde ve ceket dokusunda gürültü görünür;
-yayın kalitesi için örnek sayısı ve gölge ayarları ayrıca değerlendirilecek.
+Örnek sayısı düşük olduğundan zeminde ve ceket dokusunda gürültü görünür.
+
+Kalite tekrarı `-Samples 64` ile (`windows-20261219-140235873`): 70,71 sn,
+607 MiB Blender RAM tepe, 1560 MiB kart VRAM tepe, 72 kare, çıkış kodu 0.
+216.326.041 bayt PNG dizisi. 8 örneğe göre duvar süresi %23,5 arttı; 38. kare
+yakınlaştırmasında zemindeki ve gölgelerdeki rastgele gürültü azaldı, özgün
+prosedürel doku korundu. Aynı sesli 1080p MP4 3,00 sn, 72 kare, H.264/AAC
+olarak doğrulandı. `renders/comparison/blender-1080p-64samples.mp4` ve
+`blender-samples.png` karşılaştırması mevcut. El teması ve eklem hareketi hâlâ
+sanatsal/animasyon iyileştirmesi gerektiriyor.
 
 ### Godot ve Three.js karşılaştırması
 
@@ -78,5 +86,47 @@ kodlama aracıdır. Node 22.16.0 ve Chrome tarayıcısı Three.js çalıştırı
 Ücretsiz yerel araçlar kullanıldı. Karakter, geometri, hareket ve ses projenin
 özgün sahne kodundan geldi; üçüncü taraf model ağırlığı veya medya alınmadı.
 
-2D karşılaştırma, lisanslı ağır model pilotu, pazar örneklemi ve 1080p örnekleme
-kalitesi karşılaştırması açık.
+### Görsel kalite iyileştirmeleri ve 2D karşılaştırması
+
+Godot'ta gölge boyutu, SSAO ve 4096 piksel gölge atlası ile daha iyi ışık
+yayılımı hedeflendi. Ortak prosedürel normal haritası, malzeme bazlı güç
+değerleriyle uygulandı; enamel pürüzlülüğü ve sinyal ışık enerjisi düzenlendi.
+İlk kalite denemesindeki keskin doku ve fazla aydınlık panel iki tekrar ile
+dengelendi. Son sürümde sıcak ceket/ten renkleri ve sinyal dalga şekli korunuyor,
+ancak gölgeler hâlâ Blender'a göre sert.
+
+Three.js'te PCF gölgeler, azaltılmış noktasal sinyal ışığı, dengeli sıcak/soğuk
+aydınlatma ve altı malzeme için nesne uzayında prosedürel doku eklendi. İlk kalite
+denemesindeki iri doku ve parlak ekran yeniden ayarlandı. Son sürümde gölgeler
+yumuşadı, karakter yüzü ve panel ayrıntısı daha okunaklı. Sinyal ışığı hâlâ parlak.
+
+Canvas 2D ile aynı öykü için özgün, katmanlı gece durağı illüstrasyonu hazırlandı.
+960×540 çizim 480×270 çıktıya küçültüldü. Yağmur, zemin yansıması, sıcak çatı
+ışığı, karakter jesti ve kamera yaklaşımı programatik. İlk denemede uzun kalan
+kol erişimi, karakteri vericiye yaklaştırarak kısaltıldı. Kare 1, 38, 72'de
+hazırlık, temas ve geri çekilme görüldü. 2D'de tutarlı çizgi ve yumuşak renk
+geçişleri güçlü; omuz/el hareketinin ve ifade çeşitliliğinin geliştirilmesi açık.
+
+| Son kalite testi (24 fps, 72 kare) | Çözünürlük | Süre | RAM tepe | Kart VRAM tepe |
+| --- | --- | ---: | ---: | ---: |
+| Blender EEVEE 64 örnek | 1920×1080 | 70,71 sn | 607 MiB | 1560 MiB |
+| Godot Forward+ kalite (`godot-quality-final`) | 480×270 | 3,88 sn | 454 MiB | 658 MiB |
+| Three.js kalite (`three-quality`) | 480×270 | 9,33 sn | 606 MiB | 513 MiB |
+| Canvas 2D (`2d-sinyal`) | 480×270 | 7,79 sn | 578 MiB | 523 MiB |
+
+Three.js kare döngüsü 1,474 sn, Canvas 2D 1,608 sn. Tarayıcı süreç ağacı RAM
+örneklenir; VRAM kart toplamıdır. Godot/Three.js/Canvas süreleri çözünürlük,
+render yöntemi, başlangıç maliyeti ve önbellek farklılıkları içerir.
+İlk 2D render 10,51 sn, 587 MiB RAM ve 569 MiB VRAM ile 72 kare üretti;
+bu çıktı `renders/2d-sinyal-first/` altında korunuyor.
+
+Dört son sesli MP4 3,00 sn, 72 kare, 24 fps H.264 ve 48 kHz stereo AAC olarak
+dekode edildi. Ortak sentez sesin MP4 tepe düzeyi −14,4 dBFS. Son görüntüler
+`renders/comparison/quality-2d-comparison.png`; 3D klipler aynı dizinde
+`blender-1080p-64samples.mp4`, `godot-quality.mp4`, `three-quality.mp4` ve
+2D klip `renders/2d-sinyal/sinyal.mp4`. Ham benchmark'lar ilgili çıktı klasörlerinde.
+Canvas 2D tarayıcının yerleşik çizim API'sidir; Node.js ve mevcut Chrome kullanıldı.
+2D geometri/illüstrasyon, animasyon ve ses özgün koddan, harici varlık yok.
+
+2D ve 3D için daha uzun özgün pilot, rig/temas kalitesi, lisanslı ağır model
+pilotu ve pazar örneklemi açık.

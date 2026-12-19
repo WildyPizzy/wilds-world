@@ -19,6 +19,7 @@ süreç RAM tepesiyse yalnız Blender'ı gösterir. Ayrıntılar PROJECT_STATE.m
 
 Yerel 1080p testi için `-Width 1920 -Height 1080` seçenekleri mevcut;
 `-Samples` varsayılan olarak 8. 1080p testi 57,24 sn'de 72 kare ile tamamlandı.
+`-Samples 64` kalite tekrarı 70,71 sn'de 72 kare, çıkış kodu 0; gürültü azaldı.
 
 Windows çalışma klasöründe Git geçmişi `main` dalına bağlandı. Taşınabilir
 Git `cache/mingit/cmd/git.exe`, Blender `blender-4.3.2-windows-x64/blender.exe`,
@@ -32,16 +33,21 @@ Godot/Three.js 480×270 karşılaştırmaları tamamlandı. Yeniden üretim komu
 Ortak GLB ve kamera/sinyal JSON'u `renders/comparison/` altında. Aynı sesle
 oluşturulan dört MP4 ve üç motorun kare karşılaştırması da bu dizinde.
 
+Godot ve Three.js kalite geçişleri, Canvas 2D varyantı tamamlandı. Son video
+ve kare karşılaştırmaları `renders/comparison/quality-2d-comparison.png`,
+`renders/comparison/*quality.mp4`, `renders/comparison/blender-1080p-64samples.mp4`
+ve `renders/2d-sinyal/sinyal.mp4` altında. 2D tekrar üretimi için
+[`experiments/02-sinyal-2d/README.md`](experiments/02-sinyal-2d/README.md).
+
 ## Üretim
 
 1. Harici klip erişildiğinde birincil 3ddamien.off ve ikincil akubi.exe
    örneklerini zaman kodlarıyla çözümle. Görüntü ve ses incelemesini kaydet.
 2. “Sinyal”a sabit kemik uzunluklu rig ve el için temas hedefi ekle.
    Ağırlık aktarımı ile parmak/bilek hareketini yakın planda doğrula.
-3. Godot ve Three.js ışık/doku farklarını iyileştirerek daha yakın bir
-   görsel karşılaştırma yap. Aynı aksiyonu 2D varyantla da karşılaştır.
-4. 1080p EEVEE örnek sayısını artırarak gürültü ve kaynak maliyeti ilişkisini
-   ölç. ElevenLabs hesabının ticari koşullarını doğrulayıp nihai seslendirme
+3. 2D jest/ifade çeşitliliğini ve 3D eklem/temas kalitesini daha uzun özgün
+   pilotla geliştir; sahne akışı, kompozisyon ve ses zamanlamasını karşılaştır.
+4. ElevenLabs hesabının ticari koşullarını doğrulayıp nihai seslendirme
    gerektiğinde kullan.
 
 [İlk deney komutları](experiments/01-sinyal/README.md)
