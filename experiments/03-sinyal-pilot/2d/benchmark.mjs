@@ -15,7 +15,7 @@ const frameCount = extended ? 480 : 192;
 const startFrame = Number(process.argv[3] || 1);
 const endFrame = Number(process.argv[4] || frameCount);
 if (!Number.isInteger(startFrame) || !Number.isInteger(endFrame) || startFrame < 1 || endFrame > frameCount || endFrame < startFrame) {
-  throw new Error('Frame range must be within 1–192');
+  throw new Error(`Frame range must be within 1–${frameCount}`);
 }
 const expectedFrames = endFrame - startFrame + 1;
 const chrome = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';

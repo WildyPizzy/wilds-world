@@ -46,4 +46,4 @@ $env:Path = "$(Resolve-Path cache/imageio-ffmpeg/imageio_ffmpeg/binaries);$env:P
 
 Sekiz saniyelik varsayılan sürüm aynı komutların `-Extended` verilmediği biçimiyle üretilebilir.
 
-19 Aral?k 2026 testinde 3D ve 2D s?ras?yla 608,62 ve 156,93 saniyede tamamland?. MP4 ve tam kare do?rulama ayr?nt?lar? [proje durumunda](../../PROJECT_STATE.md). Mevcut ??kt?y? yeniden ?retirken yeni bir ??kt? dizini se?.
+19 Aralık 2026 testinde 3D ve 2D sırasıyla 608,62 ve 156,93 saniyede tamamlandı. MP4 ve tam kare doğrulama ayrıntıları [proje durumunda](../../PROJECT_STATE.md). Mevcut çıktıyı yeniden üretirken yeni bir çıktı dizini seç.

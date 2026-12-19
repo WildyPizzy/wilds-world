@@ -66,11 +66,11 @@ hash doğrulaması geçti. Araçlar `cache/local-ai/`, GGUF `models/local-ai/` a
 
 ## 20 saniyelik pilot
 
-480 karelik 1080p 2D ve 3D ?ok planl? Sinyal tamamland?. Son sesli
+480 karelik 1080p 2D ve 3D çok planlı Sinyal tamamlandı. Son sesli
 videolar `renders/pilot20-3d/sinyal-pilot.mp4` ve
-`renders/pilot20-2d-final/sinyal-pilot.mp4`, be? plan?n kar??la?t?rmas?
-`renders/pilot20-comparison.png`. Ham ?l??mler, kare dizileri ve ses ayn?
-dizinlerde. Sinyal temas? 9. saniyede. ?lk 2D taray?c? oturumu
-`renders/pilot20-2d/` alt?nda kay?tl?, tam tekrar `pilot20-2d-final`.
-Tekrar ?retim i?in [pilot README](experiments/03-sinyal-pilot/README.md)
-i?indeki `-Extended` se?ene?ini ve yeni ??kt? klas?r?n? kullan.
+`renders/pilot20-2d-final/sinyal-pilot.mp4`, beş planın karşılaştırması
+`renders/pilot20-comparison.png`. Ham ölçümler, kare dizileri ve ses aynı
+dizinlerde. Sinyal teması 9. saniyede. İlk 2D tarayıcı oturumu
+`renders/pilot20-2d/` altında kayıtlı, tam tekrar `pilot20-2d-final`.
+Tekrar üretim için [pilot README](experiments/03-sinyal-pilot/README.md)
+içindeki `-Extended` seçeneğini ve yeni çıktı klasörünü kullan.

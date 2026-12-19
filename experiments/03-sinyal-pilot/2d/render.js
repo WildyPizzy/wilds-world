@@ -194,7 +194,7 @@ function character(frame,active){
     line([[231+lean,136],[236+lean,144]],'rgba(107,214,179,'+(.58*active)+')',.8);
   }
 }
-// A separately drawn oblique close-up, looking over I??n's shoulder.
+// A separately drawn oblique close-up, looking over Işın's shoulder.
 function insertShot(frame,t,active) {
   rect(0,0,480,270,gradient(0,0,480,270,[[0,'#172b3d'],[1,'#091c2a']]));
   for(let x=-80;x<520;x+=62) line([[x,-15],[x+65,290]],'#294554',7);
