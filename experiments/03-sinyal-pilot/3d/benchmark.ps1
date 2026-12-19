@@ -1,7 +1,8 @@
 param(
     [string]$BlenderPath = '.\blender-4.3.2-windows-x64\blender.exe',
     [string]$OutputDirectory = '.\renders\pilot-3d',
-    [int]$Samples = 64
+    [int]$Samples = 64,
+    [switch]$Extended
 )
 $ErrorActionPreference = 'Stop'
 $blender = (Resolve-Path $BlenderPath).Path
@@ -11,6 +12,8 @@ $source = Join-Path $PSScriptRoot 'pilot.py'
 $stdout = Join-Path $output 'render.log'
 $stderr = Join-Path $output 'error.log'
 $arguments = "-b --python-exit-code 1 --python `"$source`" -- --output `"$output`" --width 1920 --height 1080 --samples $Samples"
+if ($Extended) { $arguments += " --extended" }
+$expected = if ($Extended) { 480 } else { 192 }
 $timer = [Diagnostics.Stopwatch]::StartNew()
 $process = Start-Process -FilePath $blender -ArgumentList $arguments -WindowStyle Hidden -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
 $null = $process.Handle
@@ -38,4 +41,4 @@ $result = [pscustomobject]@{
 }
 $result | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $output 'benchmark.json') -Encoding utf8
 $result
-if ($result.ExitCode -ne 0 -or $frames.Count -ne 192) { throw 'Incomplete 192-frame pilot' }
+if ($result.ExitCode -ne 0 -or $frames.Count -ne $expected) { throw "Incomplete $expected-frame pilot" }

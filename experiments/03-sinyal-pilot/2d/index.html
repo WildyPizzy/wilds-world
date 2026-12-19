@@ -1,1 +1,6 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>Sinyal 2D pilot</title><style>body{margin:0;background:#121927}canvas{display:block}</style><canvas id="output" width="1920" height="1080"></canvas><script type="module" src="/render.js"></script></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Sinyal 2D pilot</title><style>body{margin:0;background:#121927}canvas{display:block}</style><canvas id="output" width="1920" height="1080"></canvas><script>
+  addEventListener('error', event => {
+    const message = event.message || 'Failed to load render module';
+    fetch('/error', {method:'POST', body:JSON.stringify({message})});
+  }, true);
+</script><script type="module" src="/render.js"></script></html>

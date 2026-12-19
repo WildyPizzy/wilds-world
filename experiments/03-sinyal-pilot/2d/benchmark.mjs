@@ -10,9 +10,11 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../../..');
 const assets = join(root, 'renders');
 const output = resolve(process.argv[2] || join(assets, 'pilot-2d'));
+const extended = process.argv.includes('--extended');
+const frameCount = extended ? 480 : 192;
 const startFrame = Number(process.argv[3] || 1);
-const endFrame = Number(process.argv[4] || 192);
-if (!Number.isInteger(startFrame) || !Number.isInteger(endFrame) || startFrame < 1 || endFrame > 192 || endFrame < startFrame) {
+const endFrame = Number(process.argv[4] || frameCount);
+if (!Number.isInteger(startFrame) || !Number.isInteger(endFrame) || startFrame < 1 || endFrame > frameCount || endFrame < startFrame) {
   throw new Error('Frame range must be within 1–192');
 }
 const expectedFrames = endFrame - startFrame + 1;
@@ -80,10 +82,10 @@ async function handle(req, res) {
 
 const server = http.createServer((req,res) => handle(req,res).catch(error => {res.writeHead(500); res.end(String(error)); rejectRun(error);}));
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-const url = `http://127.0.0.1:${server.address().port}/?start=${startFrame}&end=${endFrame}`;
+const url = `http://127.0.0.1:${server.address().port}/?start=${startFrame}&end=${endFrame}&extended=${Number(extended)}`;
 const browserLog = [];
 const launch = performance.now();
-browser = spawn(chrome, ['--headless=new','--enable-gpu','--use-angle=d3d11','--disable-software-rasterizer','--no-first-run',`--user-data-dir=${profile}`,url], {windowsHide:true,stdio:['ignore','pipe','pipe']});
+browser = spawn(chrome, ['--headless=new','--enable-gpu','--use-angle=d3d11','--disable-software-rasterizer','--no-first-run','--enable-logging=stderr',`--user-data-dir=${profile}`,url], {windowsHide:true,stdio:['ignore','pipe','pipe']});
 browser.stderr.on('data', data => browserLog.push(data));
 browser.on('error', rejectRun);
 browser.on('exit', code => { if (!finished) rejectRun(new Error(`Chrome exited early: ${code}`)); });

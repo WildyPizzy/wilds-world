@@ -191,3 +191,44 @@ H.264/AAC olarak dekode edildi. Lisans/kurulum envanteri ve yeniden üretim
 
 Güvenilir bir yerel üretici model çalıştırıcısı, daha uzun pilot ve pazar
 örneklemi sonraki araştırma konuları.
+
+### 20 saniyelik 1080p ?ok planl? pilot
+
+Her iki Sinyal s?r?m? 20,00 sn, 480 kare, 1920?1080 ve 24 fps olarak
+?retildi. Geni?, orta, el/d??me, tepki ve kapan?? planlar? 4, 8, 11 ve
+15. saniyelerde kesiliyor. 3D'de ger?ek kamera konumu ve lensi de?i?iyor.
+2D'de kadraj ve e?im, ayr?ca omuz ?st? d??me plan? i?in ayr? perspektif
+?izimi kullan?ld?. Sekiz saniyelik ?zg?n aksiyon 20 saniyelik kurguya
+yeniden zamanland?; ortak sinyal temas? 9. saniyede.
+
+| Pilot | Duvar s?resi | RAM tepe | Kart VRAM tepe | Kare |
+| --- | ---: | ---: | ---: | ---: |
+| Blender EEVEE 64 ?rnek | 608,62 sn | 586 MiB | 1499 MiB | 480 |
+| Canvas 2D (5 ? 96 kare) | 156,93 sn | 970 MiB | 642 MiB | 480 |
+
+3D PNG dizisi 1.516.644.065 bayt, 2D PNG dizisi 1.680.102.209 bayt.
+2D kare d?ng?s? 87,246 sn. Model indirme/kurulumlar? ayn? d?nemde diski
+ve i?lemciyi kulland???ndan s?reler ?nceki pilotlarla do?rudan k?yaslanamaz.
+2D ilk taray?c? oturumu kare ?retmeden tak?ld?; ba??ms?z tek kare
+?nizlemesi ve be? yeni oturumdan olu?an tam tekrar ba?ar?l? oldu.
+3D temas hedefi en b?y?k parmak ucu hatas? 0,0124 m.
+
+Kare 49, 145, 217, 313 ve 433 kar??la?t?rmas?nda t?m planlar,
+karakterin d??meye uzanmas? ve geri ?ekilmesi, sinyal ve y?z tepkisi
+okunuyor. 3D ???k, hacim ve ger?ek perspektif de?i?imi g??l?; yak?n
+planlarda eklem bi?imleri ve yo?un y?zey dokusu daha belirgin.
+2D ?izgi ve palet tutarl?, omuz ?st? plan eylemi belirginle?tiriyor;
+hareketin yava?l??? ve s?n?rl? y?z animasyonu sonraki geli?tirme konusu.
+
+Her iki MP4 tam H.264/AAC dekode edildi: 480 kare, 20,00 sn,
+24 fps, 48 kHz stereo. FFmpeg sahne de?i?imi ?l??m? 4, 8, 11 ve
+15. saniyeleri do?rulad? (3D e?ik 10, 2D e?ik 3). Ortak WAV SHA-256
+`52e4525bc53e6495dd249ce44971b4cadd758305cbe4967c253dd6d810fed663`.
+MP4 ses tepe d?zeyi ?14,9 dBFS, ortalama ?27,7 dBFS.
+3D MP4 15.506.872 bayt, 2D MP4 12.653.173 bayt.
+
+Yerel ??kt?lar `renders/pilot20-3d/sinyal-pilot.mp4`,
+`renders/pilot20-2d-final/sinyal-pilot.mp4` ve
+`renders/pilot20-comparison.png`. Ham ?l??m ve dekode g?nl?kleri
+ilgili dizinlerdeki `benchmark.json` ve `verification.log` dosyalar?nda.
+Yeniden ?retim [pilot README](experiments/03-sinyal-pilot/README.md).

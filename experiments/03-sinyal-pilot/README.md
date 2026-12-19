@@ -20,3 +20,30 @@ $python = '.\blender-4.3.2-windows-x64\4.3\python\bin\python.exe'
 ```
 
 Sahneye, motora ve ölçüme özel tekrar üretim komutları ilgili alt dizinlerin README dosyalarındadır. Büyük PNG/WAV/MP4 çıktıları ve Blender sahneleri yerel `renders/` altında tutulur.
+
+## 20 saniyelik çok planlı sürüm
+
+`-Extended` seçeneği daha uzun kurgu için 480 kare (24 fps, 1920×1080) üretir. Özgün sekiz saniyelik karakter hareketi aşağıdaki zaman noktaları arasında yeniden zamanlanır. Yağmur ve ekranın hareketi gerçek kare zamanında devam eder. Temas her iki sürümde kare 217, 9,00 saniyedir.
+
+| Zaman | Kare | Plan |
+| --- | --- | --- |
+| 0–4 sn | 1–96 | Durağı ve karakteri tanıtan geniş plan |
+| 4–8 sn | 97–192 | Uzanma öncesi orta plan; 3D'de sol çapraz kamera |
+| 8–11 sn | 193–264 | El ve düğme yakın planı; 2D'de ayrıca çizilmiş omuz üstü perspektif |
+| 11–15 sn | 265–360 | Yüz ve tepki yakın planı |
+| 15–20 sn | 361–480 | Geri çekilen geniş kapanış planı |
+
+3D planlarda gerçek kamera konumu, hedefi ve odak uzaklığı değişir. 2D orta ve yüz planları aynı katmanlı çizimin kadrajı ve kamera eğimidir; omuz üstü plan ayrı perspektifte çizilmiştir.
+
+```powershell
+& .\experiments\03-sinyal-pilot\3d\benchmark.ps1 -Extended -OutputDirectory renders/pilot20-3d
+& .\experiments\03-sinyal-pilot\2d\benchmark.ps1 -Extended -OutputDirectory renders/pilot20-2d-final
+$python = '.\blender-4.3.2-windows-x64\4.3\python\bin\python.exe'
+$env:Path = "$(Resolve-Path cache/imageio-ffmpeg/imageio_ffmpeg/binaries);$env:Path"
+& $python .\experiments\01-sinyal\encode.py renders/pilot20-3d renders/pilot20-3d/sinyal-pilot.mp4 --frames 480 --signal-at 9
+& $python .\experiments\01-sinyal\encode.py renders/pilot20-2d-final renders/pilot20-2d-final/sinyal-pilot.mp4 --frames 480 --signal-at 9
+```
+
+Sekiz saniyelik varsayılan sürüm aynı komutların `-Extended` verilmediği biçimiyle üretilebilir.
+
+19 Aral?k 2026 testinde 3D ve 2D s?ras?yla 608,62 ve 156,93 saniyede tamamland?. MP4 ve tam kare do?rulama ayr?nt?lar? [proje durumunda](../../PROJECT_STATE.md). Mevcut ??kt?y? yeniden ?retirken yeni bir ??kt? dizini se?.

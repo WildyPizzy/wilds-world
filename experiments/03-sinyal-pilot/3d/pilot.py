@@ -1,4 +1,4 @@
-"""Eight-second, fixed-length articulated Sinyal pilot using the original scene."""
+"""Eight- or twenty-second articulated Sinyal pilot using the original scene."""
 import math
 from pathlib import Path
 import runpy
@@ -10,6 +10,10 @@ from mathutils import Vector
 
 source = Path(__file__).resolve().parents[2] / "01-sinyal" / "scene.py"
 build_only = "--build-only" in sys.argv
+extended = "--extended" in sys.argv
+if extended:
+    sys.argv.remove("--extended")
+frame_count = 480 if extended else 192
 sys.argv.append("--build-only")
 base = runpy.run_path(str(source))
 scene, args, output = base["scene"], base["args"], base["output"]
@@ -100,7 +104,7 @@ for rain in [obj for obj in bpy.data.objects if obj.name.startswith("Rain layer"
     coords = [v.co.copy() for v in mesh.vertices]
     faces = [list(p.vertices) for p in mesh.polygons]
     vertices, polygons = [], []
-    for layer in range(4):
+    for layer in range(9 if extended else 4):
         offset = len(vertices)
         vertices.extend(v+Vector((-layer*.85,0,layer*8.5)) for v in coords)
         polygons.extend([j+offset for j in p] for p in faces)
@@ -108,7 +112,7 @@ for rain in [obj for obj in bpy.data.objects if obj.name.startswith("Rain layer"
     replacement.from_pydata(vertices, [], polygons)
     replacement.materials.append(base["rain"])
     rain.data = replacement
-    for f, z in [(1,0), (192,-14.4)]:
+    for f, z in [(1,0), (frame_count,-14.4*frame_count/192)]:
         rain.location = (-.1*z,0,z)
         keyed(rain,"location",f)
     for curve in rain.animation_data.action.fcurves:
@@ -117,8 +121,17 @@ for rain in [obj for obj in bpy.data.objects if obj.name.startswith("Rain layer"
 
 
 contact_errors = []
-for frame in range(1,193):
-    t = (frame-1)/24
+def story_time(seconds):
+    points = [(0,0),(4,1.2),(8,2.6),(9,3),(11,3.6),(15,5),(20,8)]
+    for (a,v),(b,w) in zip(points,points[1:]):
+        if seconds <= b:
+            return v+(w-v)*(seconds-a)/(b-a)
+    return 8
+
+
+for frame in range(1,frame_count+1):
+    seconds = (frame-1)/24
+    t = story_time(seconds) if extended else seconds
     reach = track(t, [(0,0),(1.5,0),(2.92,1),(3.15,1),(3.42,.50),(4.8,0),(8,0)])
     lean = track(t, [(0,0),(1.5,.03),(3,1),(3.18,1),(3.7,-.15),(5,0),(8,0)])
     surprise = track(t, [(0,0),(2.95,0),(3.18,1),(4.0,.48),(5,0),(8,0)])
@@ -201,12 +214,30 @@ for frame in range(1,193):
     push = track(t, [(0,0),(1.5,.14),(3.1,.72),(4.4,1),(8,.9)])
     camera.location = Vector((2.9,-7.1,2.85)).lerp(Vector((1.8,-5.9,2.55)),push)
     aim = Vector((.04,.12,1.52)).lerp(Vector((.14,.04,1.78)),push)
+    lens = 43+8*push
+    if extended:
+        # Wide establishing view, side medium, hand insert, face/reaction, closing wide.
+        if seconds < 4:
+            camera.location = Vector((2.9,-7.5,3.4)).lerp(Vector((2.4,-7.1,3.1)),seconds/4)
+            aim, lens = Vector((.12,.15,1.45)), 40
+        elif seconds < 8:
+            camera.location = Vector((-3.2,-5.6,2.5)).lerp(Vector((-2.7,-5.1,2.4)),(seconds-4)/4)
+            aim, lens = Vector((.05,.1,1.65)), 53
+        elif seconds < 11:
+            camera.location = Vector((1.65,-2.8,2.12))
+            aim, lens = Vector((.54,.03,1.47)), 65
+        elif seconds < 15:
+            camera.location = Vector((-.8,-3.5,2.12))
+            aim, lens = Vector((-.08,-.04,1.8)), 60
+        else:
+            camera.location = Vector((2.0,-6.1,2.85)).lerp(Vector((2.8,-8.0,3.1)),(seconds-15)/5)
+            aim, lens = Vector((.08,.12,1.55)), 42
     camera.rotation_euler = (aim-camera.location).to_track_quat("-Z","Y").to_euler()
-    camera_data.lens = 43+8*push
+    camera_data.lens = lens
     keyed(camera,"location",frame); keyed(camera,"rotation_euler",frame); keyed(camera_data,"lens",frame)
 
 print(f"Contact max error: {max(contact_errors):.4f} m")
-scene.frame_end = 192
+scene.frame_end = frame_count
 scene.frame_set(args.test_frame or 1)
 scene.render.filepath = str(output/"frame-")
 if build_only:
